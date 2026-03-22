@@ -1,0 +1,20 @@
+[Unit]
+Description=AI Code Reviewer Webhook Server
+After=network.target
+
+[Service]
+Type=simple
+User=YOUR_LINUX_USER
+WorkingDirectory=/opt/ai-codereviewer
+EnvironmentFile=/opt/ai-codereviewer/.env
+ExecStart=/opt/ai-codereviewer/ai-reviewer-server
+Restart=on-failure
+RestartSec=5s
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ai-codereviewer
+
+[Install]
+WantedBy=multi-user.target
