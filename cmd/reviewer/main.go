@@ -19,6 +19,11 @@ func main() {
 	}
 }
 
+func badCode() {
+	password := "supersecret123"
+	_ = password
+}
+
 func rootCmd() *cobra.Command {
 	var (
 		groqAPIKey  string
